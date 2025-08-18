@@ -1,0 +1,40 @@
+
+POST http://localhost:3000/api/jobs HTTP/1.1
+content-type: application/json
+
+{
+  "title": "title",
+  "company": "company",
+  "location": "location",
+  "jobUrl": "https://www.linkedin.com/jobs/search-results/?currentJobId=4284570585&eBP=BUDGET_EXHAUSTED_JOB&keywords=junior%20developper&origin=JOBS_HOME_SEARCH_BUTTON&refId=%2B5TpWtQIW6C2vCQd8dn6JA%3D%3D&trackingId=240Z0JuSsy5aeuU4rbHZlw%3D%3D",
+  "status": "pending",
+  "priority": "hight",
+  "contactEmail": "a@gmail.com"
+}
+
+### 
+
+GET http://localhost:3000/api/jobs HTTP/1.1
+content-type: application/json
+
+### 
+GET http://localhost:3000/api/jobs/689f4a5f9cff39732a9f6cc2 HTTP/1.1
+content-type: application/json
+
+### 
+PUT http://localhost:3000/api/jobs/689f4a5f9cff39732a9f6cc2 HTTP/1.1
+content-type: application/json
+
+{
+  "title": "Updated Title",
+  "company": "company",
+  "location": "location",
+  "jobUrl": "https://www.linkedin.com/jobs/search-results/?currentJobId=4284570585&eBP=BUDGET_EXHAUSTED_JOB&keywords=junior%20developper&origin=JOBS_HOME_SEARCH_BUTTON&refId=%2B5TpWtQIW6C2vCQd8dn6JA%3D%3D&trackingId=240Z0JuSsy5aeuU4rbHZlw%3D%3D",
+  "status": "pending",
+  "priority": "hight",
+  "contactEmail": "a@gmail.com"
+}
+
+### 
+DELETE  http://localhost:3000/api/jobs/68a374f54bfea873b15fa262 HTTP/1.1
+content-type: application/json

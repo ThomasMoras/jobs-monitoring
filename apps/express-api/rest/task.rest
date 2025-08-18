@@ -1,0 +1,35 @@
+
+POST http://localhost:3000/api/tasks HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Task number 2",
+    "due": "2025-09-18T12:00:00.000Z",
+    "notes": "blablablablablabl"
+}
+
+###
+
+GET http://localhost:3000/api/tasks HTTP/1.1
+content-type: application/json
+
+###
+
+GET http://localhost:3000/api/tasks/68a37725f1b524daced23130 HTTP/1.1
+content-type: application/json
+
+###
+
+PUT http://localhost:3000/api/tasks/68a37725f1b524daced23130 HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Task number 1",
+    "due": "2025-09-18T12:00:00.000Z",
+    "notes": "updated"
+}
+
+###
+
+DELETE http://localhost:3000/api/tasks/68a37a89af04b6d9cac3a138 HTTP/1.1
+content-type: application/json
