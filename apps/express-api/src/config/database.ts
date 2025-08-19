@@ -14,7 +14,7 @@ export const connectDatabase = async (): Promise<void> => {
       bufferCommands: false, // Disable mongoose buffering
       autoIndex: config.NODE_ENV === 'development' ? true : false,
     };
-
+    console.log(config.MONGODB_URI);
     const conn = await mongoose.connect(config.MONGODB_URI, options);
 
     /*     console.log(`✅ Connected to MongoDB successfully (${config.NODE_ENV})`);

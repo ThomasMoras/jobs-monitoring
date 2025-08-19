@@ -25,6 +25,7 @@
     "docker:prod:down": "cd apps/express-api && docker-compose down",
     "docker:prod:logs": "cd apps/express-api && docker-compose logs -f",
     "docker:db": "cd apps/express-api && docker-compose -f docker-compose.dev.yml up mongodb",
+    "docker:kill:all": "docker kill $(docker ps -q)",
     "docker:db:up": "cd apps/express-api && docker-compose -f docker-compose.dev.yml up -d mongodb",
     "docker:db:shell": "cd apps/express-api && docker-compose -f docker-compose.dev.yml exec mongodb mongosh -u admin -p password123",
     "docker:clean": "docker system prune -af && docker volume prune -f",
@@ -73,5 +74,8 @@
       "eslint --fix"
     ],
     "**/*": "prettier --write --ignore-unknown"
+  },
+  "dependencies": {
+    "vite-tsconfig-paths": "^5.1.4"
   }
 }

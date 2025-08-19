@@ -8,7 +8,6 @@ import {
   healthCheckLoggingMiddleware,
 } from '@middleware/loggingHandler.js';
 import jobRoute from '@routes/jobRoute.js';
-
 import { routeNotFound } from '@middleware/routeNotFound.js';
 import { connectDatabase } from '@config/database.js';
 import taskRoute from '@routes/taskRoute.js';

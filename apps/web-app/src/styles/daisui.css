@@ -1,0 +1,375 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* DaisyUI plugin with theme configuration */
+@plugin "daisyui" {
+  themes:
+    light --default,
+    dark --prefersdark,
+    cupcake,
+    bumblebee,
+    emerald,
+    corporate,
+    synthwave,
+    retro,
+    cyberpunk,
+    valentine,
+    halloween,
+    garden,
+    forest,
+    aqua,
+    lofi,
+    pastel,
+    fantasy,
+    wireframe,
+    black,
+    luxury,
+    dracula,
+    cmyk,
+    autumn,
+    business,
+    acid,
+    lemonade,
+    night,
+    coffee,
+    winter,
+    dim,
+    nord,
+    sunset;
+}
+
+@utility container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Custom DaisyUI theme overrides */
+[data-theme="light"] {
+  color-scheme: light;
+  --rounded-box: 1rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 1.9rem;
+  --animation-btn: 0.25s;
+  --animation-input: 0.2s;
+  --btn-focus-scale: 0.95;
+  --border-btn: 1px;
+  --tab-border: 1px;
+  --tab-radius: 0.5rem;
+
+  /* Custom color palette */
+  --p: 220 13% 18%;
+  --pc: 220 13% 91%;
+  --s: 220 13% 91%;
+  --sc: 220 13% 18%;
+  --a: 197 71% 52%;
+  --ac: 220 13% 18%;
+  --n: 220 13% 18%;
+  --nc: 220 13% 91%;
+  --b1: 0 0% 100%;
+  --b2: 220 13% 97%;
+  --b3: 220 13% 94%;
+  --bc: 220 13% 18%;
+  --in: 198 93% 60%;
+  --inc: 220 13% 18%;
+  --su: 158 64% 52%;
+  --suc: 220 13% 18%;
+  --wa: 43 96% 56%;
+  --wac: 220 13% 18%;
+  --er: 0 91% 71%;
+  --erc: 220 13% 18%;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --rounded-box: 1rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 1.9rem;
+  --animation-btn: 0.25s;
+  --animation-input: 0.2s;
+  --btn-focus-scale: 0.95;
+  --border-btn: 1px;
+  --tab-border: 1px;
+  --tab-radius: 0.5rem;
+
+  /* Dark theme colors */
+  --p: 220 13% 91%;
+  --pc: 220 13% 18%;
+  --s: 220 13% 18%;
+  --sc: 220 13% 91%;
+  --a: 197 71% 52%;
+  --ac: 220 13% 91%;
+  --n: 220 13% 18%;
+  --nc: 220 13% 91%;
+  --b1: 220 13% 9%;
+  --b2: 220 13% 12%;
+  --b3: 220 13% 15%;
+  --bc: 220 13% 91%;
+  --in: 198 93% 60%;
+  --inc: 220 13% 91%;
+  --su: 158 64% 52%;
+  --suc: 220 13% 91%;
+  --wa: 43 96% 56%;
+  --wac: 220 13% 91%;
+  --er: 0 91% 71%;
+  --erc: 220 13% 91%;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    tab-size: 4;
+  }
+
+  body {
+    margin: 0;
+    line-height: inherit;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      "Noto Sans",
+      sans-serif;
+  }
+
+  /* Enhanced focus styles */
+  *:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid hsl(var(--p));
+    outline-offset: 2px;
+  }
+
+  /* Better selection */
+  ::selection {
+    background-color: hsl(var(--p) / 0.2);
+  }
+}
+
+@layer components {
+  /* Custom DaisyUI component variations */
+  .btn-gradient {
+    @apply btn bg-gradient-to-r from-primary to-accent text-primary-content border-none;
+  }
+
+  .btn-gradient:hover {
+    @apply from-primary/90 to-accent/90;
+  }
+
+  .card-bordered-hover {
+    @apply card card-bordered transition-all duration-200;
+  }
+
+  .card-bordered-hover:hover {
+    @apply shadow-lg scale-[1.02];
+  }
+
+  .table-enhanced {
+    @apply table table-zebra table-pin-rows table-pin-cols;
+  }
+
+  .table-enhanced th {
+    @apply bg-base-200 text-base-content font-semibold;
+  }
+
+  .table-enhanced tbody tr:hover {
+    @apply bg-base-200/50;
+  }
+
+  /* Custom form styles */
+  .form-control-enhanced .label {
+    @apply font-medium;
+  }
+
+  .input-enhanced {
+    @apply input input-bordered focus:input-primary transition-colors;
+  }
+
+  .select-enhanced {
+    @apply select select-bordered focus:select-primary transition-colors;
+  }
+
+  .textarea-enhanced {
+    @apply textarea textarea-bordered focus:textarea-primary transition-colors resize-none;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s ease-out;
+  }
+
+  /* Layout utilities */
+  .container-narrow {
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .container-wide {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+
+  /* Typography utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom scrollbar for DaisyUI themes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--b2));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--bc) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--bc) / 0.5);
+}
+
+/* Print styles */
+@media print {
+  .btn,
+  .dropdown,
+  .modal,
+  .drawer-side,
+  .navbar-end,
+  .footer {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+
+  .btn-mobile {
+    @apply btn-sm min-h-[2.5rem] h-auto;
+  }
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: 2px;
+  }
+
+  .card {
+    border-width: 2px;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
