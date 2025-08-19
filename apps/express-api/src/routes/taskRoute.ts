@@ -4,10 +4,10 @@ import {
   getAllTasks,
   getTaskById,
   updateTask,
-} from 'controllers/taskController';
+} from '@controllers/taskController';
 import { Router } from 'express';
-import { validateBody } from 'middleware/validationMiddleware';
-import { taskSchemaZod } from 'validators/taskSchema';
+import { validateBody } from '@middleware/validationMiddleware';
+import { taskSchemaZod } from '@validators/taskSchema';
 
 const router: Router = Router();
 

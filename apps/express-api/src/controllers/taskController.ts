@@ -1,8 +1,8 @@
-import { createChildLogger, logUtils } from 'config/logging';
-import { NotFoundError, ValidationError } from 'errors';
+import { createChildLogger, logUtils } from '@config/logging';
+import { NotFoundError, ValidationError } from '@errors/.';
 import { Request, Response, type NextFunction } from 'express';
-import { taskService } from 'services/taskService';
-import { taskSchemaZod } from 'validators/taskSchema';
+import { taskService } from '@services/taskService';
+import { taskSchemaZod } from '@validators/taskSchema';
 
 const controllerLogger = createChildLogger('task-controller');
 

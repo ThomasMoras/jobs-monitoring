@@ -1,4 +1,4 @@
-import { Task, type ITask } from 'models/taskModel';
+import { Task, type ITask } from '@models/taskModel';
 import type { FilterQuery, UpdateQuery } from 'mongoose';
 
 export const taskService = {

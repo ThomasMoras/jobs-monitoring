@@ -5,9 +5,9 @@ import {
   getAllJobs,
   getJobById,
   updateJob,
-} from 'controllers/jobController.js';
-import { validateBody } from 'middleware/validationMiddleware';
-import { jobSchemaZod, jobUpdateSchemaZod } from 'validators/jobSchema';
+} from '@controllers/jobController.js';
+import { validateBody } from '@middleware/validationMiddleware';
+import { jobSchemaZod, jobUpdateSchemaZod } from '@validators/jobSchema';
 
 const router: Router = Router();
 

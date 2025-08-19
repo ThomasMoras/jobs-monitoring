@@ -34,7 +34,11 @@ export function validateData<T extends z.ZodType>(
 ) {
   const { source = 'body' } = options;
 
-  return (req: TypedRequest<z.infer<T>>, next: NextFunction): void => {
+  return (
+    req: TypedRequest<z.infer<T>>,
+    res: Response,
+    next: NextFunction
+  ): void => {
     try {
       // Get data from specified source
       const dataToValidate = getDataFromSource(req, source);

@@ -1,4 +1,4 @@
-import type { JobData } from 'validators/jobSchema.js';
+import type { JobData } from '@validators/jobSchema.js';
 import { Job } from '../models/jobModel.js';
 import { FilterQuery, UpdateQuery } from 'mongoose';
 

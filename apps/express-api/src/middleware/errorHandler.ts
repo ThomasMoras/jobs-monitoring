@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { createChildLogger } from '../config/logging.js';
-import { BaseError } from 'errors/BaseError.js';
-import config from 'config/config.js';
+import { BaseError } from '@errors/BaseError.js';
+import config from '@config/config.js';
 
 const logger = createChildLogger('error-handler');
 

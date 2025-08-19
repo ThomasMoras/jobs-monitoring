@@ -1,6 +1,6 @@
 import mongoose, { Document, Model, Schema } from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
-import type { JobData } from 'validators/jobSchema';
+import type { JobData } from '@validators/jobSchema';
 
 export type IJob = JobData & Document;
 

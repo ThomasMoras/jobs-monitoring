@@ -2,17 +2,17 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { config } from './config/config.js';
-import { logger, createChildLogger } from './config/logging.js';
+import { logger, createChildLogger } from '@config/logging.js';
 import {
   requestLoggingMiddleware,
   healthCheckLoggingMiddleware,
-} from './middleware/loggingHandler.js';
-import jobRoute from './routes/jobRoute.js';
+} from '@middleware/loggingHandler.js';
+import jobRoute from '@routes/jobRoute.js';
 
-import { routeNotFound } from 'middleware/routeNotFound.js';
-import { connectDatabase } from 'config/database.js';
-import taskRoute from 'routes/taskRoute.js';
-import { errorHandler } from 'middleware/errorHandler.js';
+import { routeNotFound } from '@middleware/routeNotFound.js';
+import { connectDatabase } from '@config/database.js';
+import taskRoute from '@routes/taskRoute.js';
+import { errorHandler } from '@middleware/errorHandler.js';
 
 // Create app-specific logger
 const appLogger = createChildLogger('app');
