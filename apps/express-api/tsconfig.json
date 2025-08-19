@@ -4,7 +4,20 @@
     "module": "ESNext",
     "moduleResolution": "node",
     "lib": ["ES2022"],
-    "baseUrl": "./src",
+    "baseUrl": ".",
+    "paths": {
+      "@src/*": ["./src/*"],
+      "@controllers/*": ["./src/controllers/*"],
+      "@services/*": ["./src/services/*"],
+      "@errors/*": ["./src/errors/*"],
+      "@config/*": ["./src/config/*"],
+      "@middleware/*": ["./src/middleware/*"],
+      "@models/*": ["./src/models/*"],
+      "@routes/*": ["./src/routes/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@validators/*": ["./src/validators/*"],
+      "@types/*": ["./src/types/*"]
+    },
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
@@ -32,8 +45,9 @@
     "types": ["node", "jest"]
   },
   "ts-node": {
-    "esm": true
+    "esm": true,
+    "experimentalResolver": true
   },
-  "include": ["src/**/*", "src/types/**/*.d.ts"],
-  "exclude": ["node_modules", "dist", "tests", "**/*.test.ts", "**/*.spec.ts"]
+  "include": ["src/**/*", "src/types/**/*.d.ts", "__tests__/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
